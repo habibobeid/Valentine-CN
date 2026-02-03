@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Chloe ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    h1 {
+      color: white;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 100px;
+    }
+
+    button {
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    .yes-button {
+      background: #ff2e63;
+      color: white;
+      left: 50%;
+      transform: translateX(-120%);
+    }
+
+    .no-button {
+      background: white;
+      color: #ff2e63;
+      left: 50%;
+      transform: translateX(20%);
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity:1;}
+      to { transform: translateY(-110vh); opacity:0;}
+    }
+
+    /* Floating roses */
+    .rose {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.7;
+      animation: floatUpRose linear infinite;
+    }
+
+    @keyframes floatUpRose {
+      from { transform: translateY(0); opacity:0.7;}
+      to { transform: translateY(-120vh); opacity:0;}
+    }
+
+    /* Bear hugging heart */
+    .bear-container {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      animation: bounce 2s ease-in-out infinite;
+      width: 120px;
+      height: 120px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-15px); }
+    }
+
+    /* Rotating heart */
+    .bear-heart svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .heart-rotating {
+      animation: rotateHeart 4s linear infinite;
+      transform-origin: center center;
+    }
+
+    @keyframes rotateHeart {
+      0% { transform: rotate(0deg);}
+      50% { transform: rotate(10deg);}
+      100% { transform: rotate(0deg);}
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Chloe, will you be my Valentine? ❤️</h1>
+    <div class="buttons">
+      <button class="yes-button" onclick="handleYesClick()">YES</button>
+      <button class="no-button" onclick="handleNoClick()">NO</button>
+    </div>
+  </div>
+
+  <!-- Bear SVG hugging a heart -->
+  <div class="bear-container bear-heart">
+    <svg viewBox="0 0 64 64">
+      <!-- Bear head -->
+      <circle cx="32" cy="32" r="30" fill="#A0522D"/>
+      <circle cx="20" cy="22" r="8" fill="#A0522D"/>
+      <circle cx="44" cy="22" r="8" fill="#A0522D"/>
+      <circle cx="20" cy="22" r="4" fill="#FFF"/>
+      <circle cx="44" cy="22" r="4" fill="#FFF"/>
+      <circle cx="20" cy="22" r="2" fill="#000"/>
+      <circle cx="44" cy="22" r="2" fill="#000"/>
+      <!-- Bear hugging a red heart -->
+      <ellipse cx="32" cy="42" rx="12" ry="8" fill="#ff2e63" class="heart-rotating"/>
+      <path d="M28 38 Q32 44 36 38" stroke="#fff" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+
+  <script>
+    let messageIndex = 0;
+    const messages = ["Are you sure?","Think again","Come on","Don't break my heart","Last chance"];
+
+    function handleNoClick(){
+      const noButton = document.querySelector('.no-button');
+      const yesButton = document.querySelector('.yes-button');
+
+      noButton.textContent = messages[messageIndex];
+      messageIndex = (messageIndex+1) % messages.length;
+
+      const x = Math.random()*(window.innerWidth-100);
+      const y = Math.random()*(window.innerHeight-100);
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+
+      const currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+      yesButton.style.fontSize = `${currentSize*1.2}px`;
+    }
+
+    function handleYesClick(){
+      document.body.innerHTML=`
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          background:linear-gradient(135deg,#ff758c,#ff7eb3);
+          color:white;
+          font-family:Poppins,sans-serif;
+          text-align:center;
+          flex-direction:column;
+        ">
+          <h1 style="font-size:3rem;">Chloe, you just made me the happiest ❤️🥰</h1>
+          <div style="font-size:120px; margin-top:20px;">🧸❤️</div>
+        </div>
+      `;
+    }
+
+    // Floating hearts
+    setInterval(()=>{
+      const heart=document.createElement('div');
+      heart.className='heart';
+      const heartEmojis=['❤️','💖','💘','💝','💕'];
+      heart.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.fontSize=(20+Math.random()*30)+'px';
+      heart.style.animationDuration=(3+Math.random()*3)+'s';
+      heart.style.opacity=(0.5+Math.random()*0.5);
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),6000);
+    },300);
+
+    // Floating roses
+    setInterval(()=>{
+      const rose=document.createElement('div');
+      rose.className='rose';
+      rose.textContent='🌹';
+      rose.style.left=Math.random()*100+'vw';
+      rose.style.fontSize=(20+Math.random()*20)+'px';
+      rose.style.animationDuration=(5+Math.random()*5)+'s';
+      rose.style.opacity=(0.3+Math.random()*0.5);
+      document.body.appendChild(rose);
+      setTimeout(()=>rose.remove(),8000);
+    },400);
+
+  </script>
+</body>
+</html>
+
